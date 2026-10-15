@@ -25,6 +25,8 @@ system  sudo-template  configs/pacman/archpostinstall-update-pkglist.in       /u
 system  sudo-link      scripts/gnome/dpms-toggle.sh                           /usr/local/bin/dpms-toggle                                  DPMS Toggle (System)
 system  sudo-link      scripts/zathura/page-to-clipboard.sh                   /usr/local/bin/zathura-page-to-clipboard                    Zathura Clipboard (System)
 system  sudo-copy      configs/tlp/99-archpostinstall.conf                    /etc/tlp.d/99-archpostinstall.conf                          TLP
+system  sudo-copy      configs/zram/zram-generator.conf                       /etc/systemd/zram-generator.conf                            Zram
+system  sudo-copy      configs/sysctl/99-archpostinstall-zram.conf            /etc/sysctl.d/99-archpostinstall-zram.conf                  Zram Sysctl
 # mkinitcpio archives resolved paths, so Plymouth must live at its real path.
 system  sudo-copy      configs/plymouth/themes/connect                        /usr/share/plymouth/themes/connect                          Plymouth Theme
 system  sudo-copy      configs/plymouth/plymouthd.conf                        /etc/plymouth/plymouthd.conf                                Plymouth Config
