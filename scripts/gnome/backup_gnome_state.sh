@@ -60,14 +60,13 @@ fi
 } >"$APPEAR_FILE"
 
 # Extension settings, minus keys that change on their own (daily wallpaper
-# state, runtime capability probes) or identify this machine (GSConnect), so
+# state, notice bookkeeping) or identify this machine (GSConnect), so
 # the tracked file only changes when a setting is actually edited.
 filter_extension_settings() {
     awk '
         /^\[/ { section = $0; skip = (section ~ /^\[gsconnect[\]\/]/) }
         skip { next }
         section == "[bingwallpaper]" && /^(bing-json|state|selected-image)=/ { next }
-        section == "[blur-my-shell]" && /^rounded-blur-found=/ { next }
         section == "[just-perfection]" && /^support-notifier-showed-version=/ { next }
         { print }
     '
