@@ -1,6 +1,13 @@
 [Unit]
 Description=Sync GNOME extensions and themes
+# Dragging a slider in an extension's preferences rewrites dconf many times a
+# second; the default start limit (5 in 10s) would fail this unit and, with it,
+# the .path unit, which then stops watching until restarted.
+StartLimitIntervalSec=0
 
 [Service]
 Type=oneshot
+# Debounce: changes made while this waits do not re-trigger the .path unit,
+# so a burst of edits ends in one sync that sees the final state.
+ExecStartPre=/usr/bin/sleep 2
 ExecStart=%h/.local/bin/archpostinstall-gnome-sync
