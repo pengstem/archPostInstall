@@ -37,14 +37,18 @@ window's material: a 16% grey tint, a 1px 20%-white border, a soft text shadow, 
 hovered/pressed menu items. The rules are prefixed with `#uiGroup.bms-popup-background-transparent`
 (blur-my-shell puts its `bms-popup-*` classes on `uiGroup`), so the ID selector beats blur-my-shell's
 `!important` backgrounds and the light/dark styles are left alone. Corner radii still come from
-blur-my-shell's `*-corner-radius` settings. blur-my-shell v75 added a *preserve shell theme* switch that
+blur-my-shell's `*-corner-radius` settings. When the popup pipeline contains a Liquid Glass (`refraction`) effect,
+blur-my-shell adds `bms-popup-liquid-glass` to each blurred target and the shader draws the tint, edge
+refraction and rim light itself; a later rule of equal weight then drops the grey tint and white border
+(keeping the text shadow), which would otherwise sit on the glass as a milky film. blur-my-shell v75 added a *preserve shell theme* switch that
 swaps those classes for `bms-popup-surface-*`; these rules only apply with it off (the current setting).
 
 The same block puts white text back on the parts Orchis draws as white cards with `!important` dark
 text: quick-settings submenus (`.quick-toggle-menu`, e.g. Sound Output), expanded top-bar submenus
 (`.popup-sub-menu`) and the `:checked` item that opens them. blur-my-shell removes the white card but
-leaves the text color alone. The hover rule repeats blur-my-shell's own 8% value because its three-part
-selector loses to Orchis's four-part submenu and checked-item hover rules. Keyboard selection is the
+leaves the text color alone. The hover/pressed rule (8%/20%) differs from blur-my-shell v76's own 13%/10%, and is
+needed anyway because blur-my-shell's three-part selector loses to Orchis's four-part submenu and
+checked-item hover rules. Keyboard selection is the
 `:selected` pseudo-class, not a `.selected` class.
 
 The last part of `stylesheet.css` also clears shell-theme backgrounds that only show once blur-my-shell makes
@@ -52,6 +56,22 @@ the outer popup transparent. Orchis gives `.modal-dialog .modal-dialog-content-b
 `#2C2C2C` as the dialog, which left an opaque block behind the text of the log-out, power-off and run
 dialogs. The rules are scoped to blur-my-shell's `bms-popup-*` classes on `uiGroup`, so they do nothing
 when its popup blur is off.
+
+### Liquid Glass pipelines
+
+The panel, dock, popups and app folders each use their own blur-my-shell pipeline holding a single Liquid
+Glass effect (`pipeline_liquid_glass_{panel,dock,popup,folder}`, stored in
+`configs/dconf/shell-extensions.ini`). The look follows Apple's clear Liquid Glass: the effect's internal
+blur is kept low (1.5-5), and the tint is a faint near-black (`tint_color` 0.04/0.04/0.06) instead of the
+default 20% white, which reads as a milky film; the dark tint only keeps white text legible. Depth comes
+from a thick lens edge (`falloff` 2.8, `refraction_style` 0.5 for a sharper bend at the rim), mirrored
+edge sampling, and two highlights: the fresnel rim on the side lit from the upper left (`fresnel_angle`
+-45) and the specular glare, which the shader draws on the opposite side. Chromatic dispersion stays low
+(0.08). The panel is nearly bare glass like the macOS Tahoe menu bar: an 8px bezel at 40% strength, no
+specular or dispersion, because the 22px default bezel would refract a bar that thin from top to bottom.
+The overview, lock screen and screenshot backgrounds keep the plain `pipeline_default` blur: they are
+full screen, where edge refraction only distorts the screen border. Tune the values in blur-my-shell's
+preferences (Pipelines page), not in the exported file.
 
 ### Candidate window and blur-my-shell
 
@@ -64,8 +84,9 @@ built around that:
   theme's `.popup-menu { min-width: 10em }` (the boxpointer carries `popup-menu`).
 - blur-my-shell and the Orchis shell theme both style `.popup-menu-item` with `!important`, so the
   candidate rules use `!important` and extra classes to win.
-- Rounded corners on the *dynamic* blur need the AUR package `gnome-rounded-blur`; without it the blur
-  layer is a plain rectangle behind the rounded box. The library links against Mutter's versioned
-  libraries, so it breaks on every GNOME major release until rebuilt (51.x minor updates keep the
-  library names). blur-my-shell's `rounded-blur-found` key reports whether it was picked up (it is
-  filtered out of the dconf export).
+- Since v76 blur-my-shell rounds dynamic blur itself (its unified pipeline backend), so the AUR
+  `gnome-rounded-blur` library that v74/v75 needed is obsolete and was removed; the `rounded-blur-found`
+  key is gone with it.
+- v76 also has a separate `candidate-corner-radius` (default 12). It only matches GNOME's own IBus
+  `candidate-popup-*` classes; kimpanel's window carries `popup-menu-content`, so `menu-corner-radius`
+  still applies to it.
