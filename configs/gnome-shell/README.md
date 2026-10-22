@@ -40,7 +40,9 @@ hovered/pressed menu items. The rules are prefixed with `#uiGroup.bms-popup-back
 blur-my-shell's `*-corner-radius` settings. When the popup pipeline contains a Liquid Glass (`refraction`) effect,
 blur-my-shell adds `bms-popup-liquid-glass` to each blurred target and the shader draws the tint, edge
 refraction and rim light itself; a later rule of equal weight then drops the grey tint and white border
-(keeping the text shadow), which would otherwise sit on the glass as a milky film. blur-my-shell v75 added a *preserve shell theme* switch that
+(keeping the text shadow), which would otherwise sit on the glass as a milky film. Quick-settings
+buttons get a 1px inset rim (an `inset` box-shadow, since Orchis gives them `border: none` and split toggles
+are two widgets) so each reads as its own piece of glass, as in macOS Control Center. blur-my-shell v75 added a *preserve shell theme* switch that
 swaps those classes for `bms-popup-surface-*`; these rules only apply with it off (the current setting).
 
 The same block puts white text back on the parts Orchis draws as white cards with `!important` dark
@@ -59,19 +61,30 @@ when its popup blur is off.
 
 ### Liquid Glass pipelines
 
-The panel, dock, popups and app folders each use their own blur-my-shell pipeline holding a single Liquid
-Glass effect (`pipeline_liquid_glass_{panel,dock,popup,folder}`, stored in
-`configs/dconf/shell-extensions.ini`). The look follows Apple's clear Liquid Glass: the effect's internal
-blur is kept low (1.5-5), and the tint is a faint near-black (`tint_color` 0.04/0.04/0.06) instead of the
-default 20% white, which reads as a milky film; the dark tint only keeps white text legible. Depth comes
-from a thick lens edge (`falloff` 2.8, `refraction_style` 0.5 for a sharper bend at the rim), mirrored
-edge sampling, and two highlights: the fresnel rim on the side lit from the upper left (`fresnel_angle`
--45) and the specular glare, which the shader draws on the opposite side. Chromatic dispersion stays low
-(0.08). The panel is nearly bare glass like the macOS Tahoe menu bar: an 8px bezel at 40% strength, no
-specular or dispersion, because the 22px default bezel would refract a bar that thin from top to bottom.
-The overview, lock screen and screenshot backgrounds keep the plain `pipeline_default` blur: they are
-full screen, where edge refraction only distorts the screen border. Tune the values in blur-my-shell's
-preferences (Pipelines page), not in the exported file.
+The panel, dock, popups and app folders each use their own blur-my-shell pipeline
+(`pipeline_liquid_glass_{panel,dock,popup,folder}`, stored in `configs/dconf/shell-extensions.ini`),
+built around a Liquid Glass effect and following Apple's clear Liquid Glass. The effect's internal blur
+is low (1.5 on the panel and dock, 8 for app folders, 10 for popups, which hold text), and its tint is a
+faint near-black (`tint_color` 0.04/0.04/0.06) instead of the default 20% white, which reads as a milky
+film. Depth comes from a thick lens edge (`falloff` 2.8, `refraction_style` 0.5 for a sharper bend at the
+rim), mirrored edge sampling, and two highlights: the fresnel rim on the side lit from the upper left
+(`fresnel_angle` -45) and the specular glare, which the shader draws on the opposite side. Chromatic
+dispersion stays low (0.08).
+
+Apple's glass adapts to what is behind it; blur-my-shell's does not, so white text on clear glass over a
+white web page was unreadable. The panel, popup and app-folder pipelines therefore run a Luminosity
+effect before the glass that compresses the backdrop's value: V' = (V - 0.15) * 0.55 + 0.15, so white
+drops to about 0.62 while dark backdrops barely change and colourful ones dim a little, like the dimming
+layer Apple puts under its clear variant. Saturation is raised to 1.2 for some of Apple's vibrancy.
+Pipeline effects run in list order, so the Luminosity effect must come first.
+
+The panel is nearly bare glass like the macOS Tahoe menu bar: an 8px bezel at 40% strength, no specular
+or dispersion, because the 22px default bezel would refract a bar that thin from top to bottom. The dock
+is a centred pill (dash-to-dock `extend-height=false`): in panel mode the glass spans the screen width
+while blur-my-shell's backdrop only covers the icons, and the mirrored sampling repeated that strip
+across the rest of the bar. The overview, lock screen and screenshot backgrounds keep the plain
+`pipeline_default` blur: they are full screen, where edge refraction only distorts the screen border.
+Tune the values in blur-my-shell's preferences (Pipelines page), not in the exported file.
 
 ### Candidate window and blur-my-shell
 
