@@ -111,3 +111,17 @@ built around that:
 - v76 also has a separate `candidate-corner-radius` (default 12). It only matches GNOME's own IBus
   `candidate-popup-*` classes; kimpanel's window carries `popup-menu-content`, so `menu-corner-radius`
   still applies to it.
+
+## unsafe-mode@nastem.github.com
+
+Sets `global.context.unsafe_mode = true` in `enable()` and back to `false` in `disable()`. Unsafe mode
+lifts the caller allowlist on `org.gnome.Shell.Eval` and `org.gnome.Shell.Screenshot`, so scripts (and
+Claude Code) can list and activate windows, take screenshots and inject input through Clutter virtual
+devices (`global.stage.get_context().get_backend().get_default_seat().create_virtual_device()`; GNOME 51
+no longer has `Clutter.get_default_backend()`). It also lets *any* process in the session do the same,
+so keep it disabled when not needed: `gnome-extensions disable unsafe-mode@nastem.github.com`.
+
+`metadata.json` declares no `session-modes`, which GNOME Shell treats as `['user']`
+(`ui/extensionSystem.js` in 51.1), so the extension is disabled while the screen is locked and unsafe
+mode is off until the session is unlocked again. Bump `shell-version` on each GNOME major release, like
+shell-style.
