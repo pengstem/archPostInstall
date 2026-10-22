@@ -1,0 +1,8 @@
+{
+  "uuid": "unsafe-mode@nastem.github.com",
+  "name": "Nastem Unsafe Mode",
+  "description": "Turns on GNOME Shell unsafe mode (org.gnome.Shell.Eval, unrestricted screenshots) while the session is unlocked.",
+  "shell-version": [
+    "51"
+  ]
+}

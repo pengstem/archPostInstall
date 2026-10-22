@@ -64,6 +64,8 @@ user    link           configs/fcitx5                                         ~/
 user    link           configs/rime                                           ~/.local/share/fcitx5/rime                                  Fcitx5 Rime
 # Own shell style tweaks: styles kimpanel@kde.org (from extensions.gnome.org), blur-my-shell fixes.
 user    link           configs/gnome-shell/extensions/shell-style@nastem.github.com  ~/.local/share/gnome-shell/extensions/shell-style@nastem.github.com  Shell Style
+# Keeps Shell unsafe mode on while unlocked (Eval/Screenshot for scripted desktop control).
+user    link           configs/gnome-shell/extensions/unsafe-mode@nastem.github.com  ~/.local/share/gnome-shell/extensions/unsafe-mode@nastem.github.com  Unsafe Mode
 user    link           configs/archpostinstall/dpms.conf                      ~/.config/archpostinstall/dpms.conf                         DPMS Config
 user    link           configs/archpostinstall/screensaver.conf               ~/.config/archpostinstall/screensaver.conf                  Saver Config
 user    link           configs/archpostinstall/screensaver.txt                ~/.config/archpostinstall/screensaver.txt                   Saver Art
