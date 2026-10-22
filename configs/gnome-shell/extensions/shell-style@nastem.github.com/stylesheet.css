@@ -115,6 +115,16 @@
   border-color: transparent !important;
 }
 
+/* 快速设置里的每个按钮像 macOS 控制中心那样各自是一块玻璃：加一圈 1px 亮描边。
+ * Orchis 给这些按钮 border: none，分体按钮又是两个控件拼成的，真边框会挤布局、在中间留缝，
+ * 所以用 inset box-shadow 画；不加 !important，键盘聚焦时 blur-my-shell 的聚焦环照样能盖过它。 */
+#uiGroup.bms-popup-background-transparent .quick-toggle,
+#uiGroup.bms-popup-background-transparent .quick-toggle-menu-button,
+#uiGroup.bms-popup-background-transparent .quick-settings-system-item .icon-button,
+#uiGroup.bms-popup-background-transparent .quick-settings-system-item .power-item {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
 /* Orchis 把快速设置的子菜单（.quick-toggle-menu）和顶栏菜单里展开的子菜单（.popup-sub-menu，
  * 以及展开它的那一项 :checked）画成白底黑字的卡片，字色全带 !important。blur-my-shell 只去掉
  * 白底、不管字色，结果毛玻璃上是一片黑字。这里改回 Orchis 顶层菜单的白字（禁用项 50%）。
