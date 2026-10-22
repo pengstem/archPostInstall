@@ -37,13 +37,15 @@ window's material: a 16% grey tint, a 1px 20%-white border, a soft text shadow, 
 hovered/pressed menu items. The rules are prefixed with `#uiGroup.bms-popup-background-transparent`
 (blur-my-shell puts its `bms-popup-*` classes on `uiGroup`), so the ID selector beats blur-my-shell's
 `!important` backgrounds and the light/dark styles are left alone. Corner radii still come from
-blur-my-shell's `*-corner-radius` settings. When the popup pipeline contains a Liquid Glass (`refraction`) effect,
-blur-my-shell adds `bms-popup-liquid-glass` to each blurred target and the shader draws the tint, edge
-refraction and rim light itself; a later rule of equal weight then drops the grey tint and white border
-(keeping the text shadow), which would otherwise sit on the glass as a milky film. Quick-settings
-buttons get a 1px inset rim (an `inset` box-shadow, since Orchis gives them `border: none` and split toggles
-are two widgets) so each reads as its own piece of glass, as in macOS Control Center. blur-my-shell v75 added a *preserve shell theme* switch that
-swaps those classes for `bms-popup-surface-*`; these rules only apply with it off (the current setting).
+blur-my-shell's `*-corner-radius` settings. When the popup pipeline contains a Liquid Glass
+(`refraction`) effect, blur-my-shell adds `bms-popup-liquid-glass` to each blurred target and the shader
+draws the tint, edge refraction and rim light itself; a later rule of equal weight then drops the grey
+tint and white border, which would otherwise sit on the glass as a milky film, and swaps the text shadow
+for a lighter one, since the pipeline already darkens the backdrop. Quick-settings buttons get a 1px
+inset rim (an `inset` box-shadow, since Orchis gives them `border: none` and split toggles are two
+widgets) so each reads as its own piece of glass, as in macOS Control Center. blur-my-shell v75 added a
+*preserve shell theme* switch that swaps those classes for `bms-popup-surface-*`; these rules only apply
+with it off (the current setting).
 
 The same block puts white text back on the parts Orchis draws as white cards with `!important` dark
 text: quick-settings submenus (`.quick-toggle-menu`, e.g. Sound Output), expanded top-bar submenus
@@ -80,11 +82,13 @@ Pipeline effects run in list order, so the Luminosity effect must come first.
 
 The panel is nearly bare glass like the macOS Tahoe menu bar: an 8px bezel at 40% strength, no specular
 or dispersion, because the 22px default bezel would refract a bar that thin from top to bottom. The dock
-is a centred pill (dash-to-dock `extend-height=false`): in panel mode the glass spans the screen width
-while blur-my-shell's backdrop only covers the icons, and the mirrored sampling repeated that strip
-across the rest of the bar. The overview, lock screen and screenshot backgrounds keep the plain
-`pipeline_default` blur: they are full screen, where edge refraction only distorts the screen border.
-Tune the values in blur-my-shell's preferences (Pipelines page), not in the exported file.
+is a centred pill (dash-to-dock `extend-height=false`) with a 1px inset rim from `stylesheet.css`,
+because the shader scales its rim light by backdrop brightness and the pill vanished on a dark wallpaper.
+Panel mode is avoided because there the glass spans the screen width while blur-my-shell's
+backdrop only covers the icons, and the mirrored sampling repeated that strip across the rest of the bar.
+The overview, lock screen and screenshot backgrounds keep the plain `pipeline_default` blur: they are
+full screen, where edge refraction only distorts the screen border. Tune the values in blur-my-shell's
+preferences (Pipelines page), not in the exported file.
 
 ### Candidate window and blur-my-shell
 
