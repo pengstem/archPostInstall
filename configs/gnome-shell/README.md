@@ -121,6 +121,12 @@ devices (`global.stage.get_context().get_backend().get_default_seat().create_vir
 no longer has `Clutter.get_default_backend()`). It also lets *any* process in the session do the same,
 so keep it disabled when not needed: `gnome-extensions disable unsafe-mode@nastem.github.com`.
 
+It also hides Shell's `channel-insecure-symbolic` top-bar icon (`QuickSettings._unsafeMode._indicator` in
+`ui/panel.js`). Shell binds the icon's `visible` to `unsafe-mode` one way, so the extension hides it and
+re-hides it on `notify::visible`; after `disable()` the icon follows unsafe mode again. The transient
+"System was put in unsafe mode" notification from `ui/main.js` is left alone, so each login and unlock
+still says that unsafe mode came on.
+
 `metadata.json` declares no `session-modes`, which GNOME Shell treats as `['user']`
 (`ui/extensionSystem.js` in 51.1), so the extension is disabled while the screen is locked and unsafe
 mode is off until the session is unlocked again. Bump `shell-version` on each GNOME major release, like
