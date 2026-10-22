@@ -66,12 +66,13 @@ when its popup blur is off.
 The panel, dock, popups and app folders each use their own blur-my-shell pipeline
 (`pipeline_liquid_glass_{panel,dock,popup,folder}`, stored in `configs/dconf/shell-extensions.ini`),
 built around a Liquid Glass effect and following Apple's clear Liquid Glass. The effect's internal blur
-is low (1.5 on the panel and dock, 8 for app folders, 10 for popups, which hold text), and its tint is a
-faint near-black (`tint_color` 0.04/0.04/0.06) instead of the default 20% white, which reads as a milky
-film. Depth comes from a thick lens edge (`falloff` 2.8, `refraction_style` 0.5 for a sharper bend at the
-rim), mirrored edge sampling, and two highlights: the fresnel rim on the side lit from the upper left
-(`fresnel_angle` -45) and the specular glare, which the shader draws on the opposite side. Chromatic
-dispersion stays low (0.08).
+is low (1.5 on the panel and dock, 5 for app folders, 7 for popups: at 5, black text on a white page
+behind a popup stayed readable and tangled with the popup's own labels; at 10 the glass no longer looked
+clear), and its tint is a faint near-black (`tint_color` 0.04/0.04/0.06) instead of the default 20%
+white, which reads as a milky film. Depth comes from a thick lens edge (`falloff` 2.8, `refraction_style`
+0.5 for a sharper bend at the rim), mirrored edge sampling, and two highlights: the fresnel rim on the
+side lit from the upper left (`fresnel_angle` -45) and the specular glare, which the shader draws on the
+opposite side. Chromatic dispersion stays low (0.08).
 
 Apple's glass adapts to what is behind it; blur-my-shell's does not, so white text on clear glass over a
 white web page was unreadable. The panel, popup and app-folder pipelines therefore run a Luminosity
@@ -82,13 +83,16 @@ Pipeline effects run in list order, so the Luminosity effect must come first.
 
 The panel is nearly bare glass like the macOS Tahoe menu bar: an 8px bezel at 40% strength, no specular
 or dispersion, because the 22px default bezel would refract a bar that thin from top to bottom. The dock
-is a centred pill (dash-to-dock `extend-height=false`) with a 1px inset rim from `stylesheet.css`,
-because the shader scales its rim light by backdrop brightness and the pill vanished on a dark wallpaper.
-Panel mode is avoided because there the glass spans the screen width while blur-my-shell's
-backdrop only covers the icons, and the mirrored sampling repeated that strip across the rest of the bar.
-The overview, lock screen and screenshot backgrounds keep the plain `pipeline_default` blur: they are
-full screen, where edge refraction only distorts the screen border. Tune the values in blur-my-shell's
-preferences (Pipelines page), not in the exported file.
+is a centred pill (dash-to-dock `extend-height=false`) with a 1px rim from `stylesheet.css`, because the
+shader scales its rim light by backdrop brightness and the pill vanished on a dark wallpaper. The rim
+needs dash-to-dock's `transparency-mode='DEFAULT'`: in `FIXED` mode dash-to-dock writes
+`background-color` and `border-color` as an inline style, with the alpha of `background-opacity` (0
+here), and St lets inline styles beat even `!important` rules. Panel mode is avoided because there the
+glass spans the screen width while blur-my-shell's backdrop only covers the icons, and the mirrored
+sampling repeated that strip across the rest of the bar. The overview, lock screen and screenshot
+backgrounds keep the plain `pipeline_default` blur: they are full screen, where edge refraction only
+distorts the screen border. Tune the values in blur-my-shell's preferences (Pipelines page), not in the
+exported file.
 
 ### Candidate window and blur-my-shell
 
