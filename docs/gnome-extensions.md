@@ -14,3 +14,4 @@ blur-my-shell@aunetx
 dash-to-dock@micxgx.gmail.com
 kimpanel@kde.org
 shell-style@nastem.github.com
+nightthemeswitcher@romainvigier.fr
