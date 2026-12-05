@@ -1,5 +1,11 @@
 # DPMS Past Bug List
 
+## Animated Screensaver Removal (2026-12-05)
+
+- Removed the `Super+F11` animation, its idle service, and the `ttfx` installer.
+  DPMS-off now returns the display hold result directly. `Super+F12` still
+  invokes `dpms-toggle`.
+
 ## Restructure (2026-09-30)
 
 - Folded `dpms-common.sh` (its only consumer was `dpms-toggle.sh`) into the

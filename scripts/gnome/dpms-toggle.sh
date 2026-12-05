@@ -133,11 +133,7 @@ display_off() {
     # Returns once the display is off (READY=1); see dpms-display.py.
     systemd-run --user --quiet --collect --unit="$HOLD_UNIT" \
         -p Type=notify -p TimeoutStartSec=5 -p SyslogIdentifier=dpms-hold \
-        /usr/bin/python3 "$DISPLAY_HELPER" hold || return 1
-
-    if ! "$SCRIPT_DIR/screensaver.sh" stop; then
-        dpms_log "Warning: failed to stop the active screensaver."
-    fi
+        /usr/bin/python3 "$DISPLAY_HELPER" hold
 }
 
 display_on() {

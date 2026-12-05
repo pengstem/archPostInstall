@@ -7,7 +7,6 @@ This folder contains reference notes and quick guidance for maintaining the Arch
 - `docs/gnome-extensions.md` and `docs/gnome-appearrance.md` are updated by the GNOME sync script.
 - `docs/bug-history.md` tracks notable config issues and fixes.
 - `docs/thoughts.md` is a freeform notes file for future changes.
-- `docs/screensaver.md` explains the Omarchy-inspired GNOME screensaver and its safety boundary.
 - `docs/commands.md` lists common commands and the unified CLI.
 
 ## Quick Start
@@ -47,14 +46,6 @@ This folder contains reference notes and quick guidance for maintaining the Arch
   whenever a URL handler registers). `archpostinstall doctor` reports it; `archpostinstall adopt` shows the
   diff, copies the live file into the repo, and restores the link. Review with `git diff`, then commit.
 - `archpostinstall prune-backups` lists leftover `<target>.bak_*` files and deletes them after confirmation.
-
-## Animated Screensaver
-- `Super+F11` or `archpostinstall screensaver toggle` opens the custom full-screen animation.
-- `archpostinstall screensaver upgrade` builds the latest stable Rust renderer release.
-- The user service launches it after five idle minutes and closes it on keyboard or pointer activity.
-- DPMS-off suppresses and stops the animation; DPMS-on only rearms the idle countdown.
-- It is not a lock screen and does not change GNOME lock, suspend, or DPMS settings.
-- Customize the art and effect allowlist in `configs/archpostinstall/screensaver.*`; see `docs/screensaver.md`.
 
 ## Package Lists
 - `scripts/pkglist/native.txt` and `aur.txt` are regenerated after every pacman transaction by the hook,

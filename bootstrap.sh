@@ -40,7 +40,7 @@ log_header "🚀 Starting Arch Linux Post-Install Setup"
 
 echo "This script will configure your system:"
 echo " 0. Install pacman/paru configuration (repositories such as multilib)"
-echo " 1. Install system packages and the Rust screensaver engine"
+echo " 1. Install system packages"
 echo " 2. Setup Shell environment"
 echo " 3. Symlink configuration files"
 echo ""
@@ -72,7 +72,6 @@ sudo pacman -Syu --noconfirm # refresh newly enabled repos without a partial upg
 # 1. Packages
 log_header "📦 [1/3] Installing System Packages"
 "$SCRIPTS_DIR/install/install_packages.sh"
-"$SCRIPTS_DIR/install/install_ttfx.sh"
 
 # 2. Shell
 log_header "🐚 [2/3] Setting up Shell & Tools"
@@ -85,8 +84,6 @@ log_header "🔗 [3/3] Linking Dotfiles"
 # 4. Default Shell
 log_header "⚙️  Finalizing"
 if [[ "${XDG_CURRENT_DESKTOP:-}" == *GNOME* ]]; then
-    log_info "Enabling the GNOME idle screensaver and Super+F11 shortcut..."
-    "$SCRIPTS_DIR/gnome/screensaver.sh" install
     log_info "Loading tracked GNOME extension settings..."
     "$SCRIPTS_DIR/gnome/restore_gnome_settings.sh"
 fi

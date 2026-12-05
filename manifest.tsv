@@ -67,8 +67,6 @@ user    link           configs/gnome-shell/extensions/shell-style@nastem.github.
 # Keeps Shell unsafe mode on while unlocked (Eval/Screenshot for scripted desktop control).
 user    link           configs/gnome-shell/extensions/unsafe-mode@nastem.github.com  ~/.local/share/gnome-shell/extensions/unsafe-mode@nastem.github.com  Unsafe Mode
 user    link           configs/archpostinstall/dpms.conf                      ~/.config/archpostinstall/dpms.conf                         DPMS Config
-user    link           configs/archpostinstall/screensaver.conf               ~/.config/archpostinstall/screensaver.conf                  Saver Config
-user    link           configs/archpostinstall/screensaver.txt                ~/.config/archpostinstall/screensaver.txt                   Saver Art
 
 # --- Desktop entries ---
 user    link           configs/mimeapps.list                                  ~/.config/mimeapps.list                                     MIME Apps
@@ -81,7 +79,6 @@ user    link           configs/applications/WeChat.desktop                    ~/
 user    link           scripts/archpostinstall.sh                             ~/.local/bin/archpostinstall                                Archpostinstall Bin
 user    link           scripts/gnome/backup_gnome_state.sh                    ~/.local/bin/archpostinstall-gnome-sync                     Gnome Sync Bin
 user    link           scripts/gnome/dpms-toggle.sh                           ~/.local/bin/dpms-toggle                                    DPMS Toggle
-user    link           scripts/gnome/screensaver.sh                           ~/.local/bin/archpostinstall-screensaver                    Screensaver Bin
 user    link           scripts/launchers/yazi-desktop.sh                      ~/.local/bin/yazi-desktop                                   Yazi Launcher
 user    link           scripts/launchers/yazi-open-nautilus.sh                ~/.local/bin/yazi-open-nautilus                             Yazi Nautilus
 user    link           scripts/zathura/page-to-clipboard.sh                   ~/.local/bin/zathura-page-to-clipboard                      Zathura Clipboard
@@ -89,4 +86,3 @@ user    link           scripts/zathura/page-to-clipboard.sh                   ~/
 # --- Systemd user units ---
 user    link           configs/systemd/user/archpostinstall-gnome-sync.service  ~/.config/systemd/user/archpostinstall-gnome-sync.service  Gnome Sync Service
 user    link           configs/systemd/user/archpostinstall-gnome-sync.path   ~/.config/systemd/user/archpostinstall-gnome-sync.path      Gnome Sync Path
-user    link           configs/systemd/user/archpostinstall-screensaver.service  ~/.config/systemd/user/archpostinstall-screensaver.service  Screensaver Service
